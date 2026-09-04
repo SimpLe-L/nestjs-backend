@@ -6,30 +6,33 @@ import {
   ThrottlerModule,
   ThrottlerStorage,
 } from "@nestjs/throttler";
-import { DatabaseModule } from "./common/database/database.module";
-import { JwtAuthGuard } from "./common/auth/jwt-auth.guard";
-import { validateEnvironment } from "./common/env/env.validation";
-import { HealthController } from "./common/http/health.controller";
-import { QueueModule } from "./common/queue/queue.module";
-import { RedisModule } from "./common/redis/redis.module";
-import { LoggingModule } from "./common/logging/logging.module";
-import { CacheModule } from "./common/cache/cache.module";
-import { IdempotencyModule } from "./common/idempotency/idempotency.module";
-import { OutboxModule } from "./common/outbox/outbox.module";
-import { RealtimeModule } from "./common/realtime/realtime.module";
-import { RedisThrottlerStorage } from "./common/rate-limit/redis-throttler.storage";
-import { AuthModule } from "./modules/auth/auth.module";
-import { OrganizationsModule } from "./modules/organizations/organizations.module";
-import { TasksModule } from "./modules/tasks/tasks.module";
-import { ExternalHttpClientModule } from "./common/http-client/http-client.module";
-import { ResponseTimingInterceptor } from "./common/interceptors/response-timing.interceptor";
-import { RbacModule } from "./common/rbac/rbac.module";
-import { PermissionsGuard } from "./common/rbac/permissions.guard";
-import { RbacFeatureModule } from "./modules/rbac/rbac.module";
+import { DatabaseModule } from "./common/database/database.module.js";
+import { JwtAuthGuard } from "./common/auth/jwt-auth.guard.js";
+import { environmentSchema } from "./common/env/env.validation.js";
+import { HealthController } from "./common/http/health.controller.js";
+import { QueueModule } from "./common/queue/queue.module.js";
+import { RedisModule } from "./common/redis/redis.module.js";
+import { LoggingModule } from "./common/logging/logging.module.js";
+import { CacheModule } from "./common/cache/cache.module.js";
+import { IdempotencyModule } from "./common/idempotency/idempotency.module.js";
+import { OutboxModule } from "./common/outbox/outbox.module.js";
+import { RealtimeModule } from "./common/realtime/realtime.module.js";
+import { RedisThrottlerStorage } from "./common/rate-limit/redis-throttler.storage.js";
+import { AuthModule } from "./modules/auth/auth.module.js";
+import { OrganizationsModule } from "./modules/organizations/organizations.module.js";
+import { TasksModule } from "./modules/tasks/tasks.module.js";
+import { ExternalHttpClientModule } from "./common/http-client/http-client.module.js";
+import { ResponseTimingInterceptor } from "./common/interceptors/response-timing.interceptor.js";
+import { RbacModule } from "./common/rbac/rbac.module.js";
+import { PermissionsGuard } from "./common/rbac/permissions.guard.js";
+import { RbacFeatureModule } from "./modules/rbac/rbac.module.js";
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validationSchema: environmentSchema,
+    }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
     DatabaseModule,
     RedisModule,

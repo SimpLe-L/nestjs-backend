@@ -7,8 +7,8 @@ import {
 import { JwtService } from "@nestjs/jwt";
 import { Reflector } from "@nestjs/core";
 import type { Request } from "express";
-import { IS_PUBLIC_KEY } from "./public.decorator";
-import type { AuthenticatedUser } from "./auth.types";
+import { IS_PUBLIC_KEY } from "./public.decorator.js";
+import type { AuthenticatedUser } from "./auth.types.js";
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {

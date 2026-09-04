@@ -1,6 +1,6 @@
 import { Global, Module } from "@nestjs/common";
-import { PermissionsGuard } from "./permissions.guard";
-import { RbacService } from "./rbac.service";
+import { PermissionsGuard } from "./permissions.guard.js";
+import { RbacService } from "./rbac.service.js";
 
 @Global()
 @Module({

@@ -6,9 +6,12 @@ import {
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import type { Request } from "express";
-import type { AuthenticatedUser } from "../auth/auth.types";
-import { REQUIRED_PERMISSIONS_KEY, type PermissionCode } from "./permissions";
-import { RbacService } from "./rbac.service";
+import type { AuthenticatedUser } from "../auth/auth.types.js";
+import {
+  REQUIRED_PERMISSIONS_KEY,
+  type PermissionCode,
+} from "./permissions.js";
+import { RbacService } from "./rbac.service.js";
 
 @Injectable()
 export class PermissionsGuard implements CanActivate {

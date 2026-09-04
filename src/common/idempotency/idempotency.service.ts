@@ -1,7 +1,7 @@
 import { ConflictException, Inject, Injectable } from "@nestjs/common";
 import { and, eq, lt } from "drizzle-orm";
-import { DATABASE, type Database } from "../database/database.module";
-import { idempotencyKeys } from "../database/schema";
+import { DATABASE, type Database } from "../database/database.module.js";
+import { idempotencyKeys } from "../database/schema.js";
 
 type JsonObject = Record<string, unknown>;
 

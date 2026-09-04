@@ -5,15 +5,15 @@ import {
   OnModuleInit,
 } from "@nestjs/common";
 import { and, eq, inArray } from "drizzle-orm";
-import { DATABASE, type Database } from "../database/database.module";
+import { DATABASE, type Database } from "../database/database.module.js";
 import {
   permissions,
   rolePermissions,
   roles,
   userRoles,
   users,
-} from "../database/schema";
-import { PERMISSIONS, type PermissionCode } from "./permissions";
+} from "../database/schema.js";
+import { PERMISSIONS, type PermissionCode } from "./permissions.js";
 
 const permissionDefinitions = [
   [PERMISSIONS.ORGANIZATION_READ, "查看当前组织"],

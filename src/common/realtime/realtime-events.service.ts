@@ -5,8 +5,8 @@ import {
   OnModuleInit,
 } from "@nestjs/common";
 import { Subject, type Observable } from "rxjs";
-import type Redis from "ioredis";
-import { REDIS } from "../redis/redis.module";
+import type { Redis } from "ioredis";
+import { REDIS } from "../redis/redis.module.js";
 
 export interface RealtimeEvent {
   topic: string;

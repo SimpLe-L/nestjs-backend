@@ -1,14 +1,17 @@
 import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { desc, eq } from "drizzle-orm";
-import { DATABASE, type Database } from "../../common/database/database.module";
-import { organizations } from "../../common/database/schema";
-import type { CreateOrganizationDto } from "./dto/create-organization.dto";
+import {
+  DATABASE,
+  type Database,
+} from "../../common/database/database.module.js";
+import { organizations } from "../../common/database/schema.js";
+import type { CreateOrganizationInput } from "./schemas/create-organization.schema.js";
 
 @Injectable()
 export class OrganizationsService {
   constructor(@Inject(DATABASE) private readonly database: Database) {}
 
-  async create(input: CreateOrganizationDto) {
+  async create(input: CreateOrganizationInput) {
     const [organization] = await this.database
       .insert(organizations)
       .values({ name: input.name })

@@ -1,8 +1,8 @@
 import { Global, Inject, Injectable, Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { createHash, randomUUID } from "node:crypto";
-import type Redis from "ioredis";
-import { REDIS } from "../redis/redis.module";
+import type { Redis } from "ioredis";
+import { REDIS } from "../redis/redis.module.js";
 
 export const CACHE = Symbol("CACHE");
 

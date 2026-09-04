@@ -1,12 +1,18 @@
 import { Body, Controller, Get, Param, Post, Put } from "@nestjs/common";
-import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { CurrentUser } from "../../common/auth/current-user.decorator";
-import type { AuthenticatedUser } from "../../common/auth/auth.types";
-import { PERMISSIONS } from "../../common/rbac/permissions";
-import { RequirePermissions } from "../../common/rbac/require-permissions.decorator";
-import { RbacService } from "../../common/rbac/rbac.service";
-import { AssignRoleDto } from "./dto/assign-role.dto";
-import { SetRolesDto } from "./dto/set-roles.dto";
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { CurrentUser } from "../../common/auth/current-user.decorator.js";
+import type { AuthenticatedUser } from "../../common/auth/auth.types.js";
+import { PERMISSIONS } from "../../common/rbac/permissions.js";
+import { RequirePermissions } from "../../common/rbac/require-permissions.decorator.js";
+import { RbacService } from "../../common/rbac/rbac.service.js";
+import {
+  assignRoleSchema,
+  type AssignRoleInput,
+} from "./schemas/assign-role.schema.js";
+import {
+  setRolesSchema,
+  type SetRolesInput,
+} from "./schemas/set-roles.schema.js";
 
 @ApiTags("RBAC")
 @ApiBearerAuth()
@@ -25,9 +31,22 @@ export class RbacController {
   @ApiOperation({
     summary: "Grant a role to a user in the current organization",
   })
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["roleCode"],
+      properties: {
+        roleCode: {
+          type: "string",
+          enum: ["admin", "member", "viewer"],
+          example: "viewer",
+        },
+      },
+    },
+  })
   assignRole(
     @Param("userId") userId: string,
-    @Body() input: AssignRoleDto,
+    @Body({ schema: assignRoleSchema }) input: AssignRoleInput,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.rbac.assignRole(userId, user.organizationId, input.roleCode);
@@ -39,9 +58,23 @@ export class RbacController {
     summary:
       "Replace every role assigned to a user in the current organization",
   })
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["roleCodes"],
+      properties: {
+        roleCodes: {
+          type: "array",
+          minItems: 1,
+          items: { type: "string", enum: ["admin", "member", "viewer"] },
+          example: ["member"],
+        },
+      },
+    },
+  })
   replaceRoles(
     @Param("userId") userId: string,
-    @Body() input: SetRolesDto,
+    @Body({ schema: setRolesSchema }) input: SetRolesInput,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.rbac.replaceRoles(userId, user.organizationId, input.roleCodes);

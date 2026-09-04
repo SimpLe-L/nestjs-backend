@@ -1,9 +1,9 @@
 import { Controller, Get } from "@nestjs/common";
-import { CurrentUser } from "../../common/auth/current-user.decorator";
-import type { AuthenticatedUser } from "../../common/auth/auth.types";
-import { PERMISSIONS } from "../../common/rbac/permissions";
-import { RequirePermissions } from "../../common/rbac/require-permissions.decorator";
-import { OrganizationsService } from "./organizations.service";
+import { CurrentUser } from "../../common/auth/current-user.decorator.js";
+import type { AuthenticatedUser } from "../../common/auth/auth.types.js";
+import { PERMISSIONS } from "../../common/rbac/permissions.js";
+import { RequirePermissions } from "../../common/rbac/require-permissions.decorator.js";
+import { OrganizationsService } from "./organizations.service.js";
 
 @Controller("v1/organizations")
 export class OrganizationsController {

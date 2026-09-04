@@ -8,14 +8,17 @@ import {
   Sse,
   type MessageEvent,
 } from "@nestjs/common";
-import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from "@nestjs/swagger";
 import type { Observable } from "rxjs";
-import { CurrentUser } from "../../common/auth/current-user.decorator";
-import type { AuthenticatedUser } from "../../common/auth/auth.types";
-import { PERMISSIONS } from "../../common/rbac/permissions";
-import { RequirePermissions } from "../../common/rbac/require-permissions.decorator";
-import { CreateTaskDto } from "./dto/create-task.dto";
-import { TasksService } from "./tasks.service";
+import { CurrentUser } from "../../common/auth/current-user.decorator.js";
+import type { AuthenticatedUser } from "../../common/auth/auth.types.js";
+import { PERMISSIONS } from "../../common/rbac/permissions.js";
+import { RequirePermissions } from "../../common/rbac/require-permissions.decorator.js";
+import {
+  createTaskSchema,
+  type CreateTaskInput,
+} from "./schemas/create-task.schema.js";
+import { TasksService } from "./tasks.service.js";
 
 @ApiTags("Tasks")
 @ApiBearerAuth()
@@ -26,8 +29,27 @@ export class TasksController {
   @Post()
   @RequirePermissions(PERMISSIONS.TASK_CREATE)
   @ApiOperation({ summary: "Create an asynchronous background task" })
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["type"],
+      properties: {
+        type: {
+          type: "string",
+          minLength: 2,
+          maxLength: 80,
+          example: "report-export",
+        },
+        payload: {
+          type: "object",
+          additionalProperties: true,
+          example: { format: "csv", month: "2026-08" },
+        },
+      },
+    },
+  })
   create(
-    @Body() input: CreateTaskDto,
+    @Body({ schema: createTaskSchema }) input: CreateTaskInput,
     @CurrentUser() user: AuthenticatedUser,
     @Headers("idempotency-key") idempotencyKey?: string,
   ) {

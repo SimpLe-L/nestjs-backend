@@ -4,7 +4,6 @@ import {
   NotFoundException,
   type MessageEvent,
 } from "@nestjs/common";
-import { Queue } from "bullmq";
 import { and, desc, eq } from "drizzle-orm";
 import {
   concat,
@@ -16,30 +15,29 @@ import {
   takeWhile,
   type Observable,
 } from "rxjs";
-import { CacheService } from "../../common/cache/cache.module";
-import { DATABASE, type Database } from "../../common/database/database.module";
-import { backgroundTasks, outboxEvents } from "../../common/database/schema";
-import { IdempotencyService } from "../../common/idempotency/idempotency.service";
+import { CacheService } from "../../common/cache/cache.module.js";
 import {
-  BACKGROUND_TASKS_QUEUE,
-  type BackgroundTaskJob,
-} from "../../common/queue/queue.constants";
-import { RealtimeEventsService } from "../../common/realtime/realtime-events.service";
-import type { CreateTaskDto } from "./dto/create-task.dto";
+  DATABASE,
+  type Database,
+} from "../../common/database/database.module.js";
+import { backgroundTasks, outboxEvents } from "../../common/database/schema.js";
+import { IdempotencyService } from "../../common/idempotency/idempotency.service.js";
+import { RabbitMqService } from "../../common/queue/queue.module.js";
+import { RealtimeEventsService } from "../../common/realtime/realtime-events.service.js";
+import type { CreateTaskInput } from "./schemas/create-task.schema.js";
 
 @Injectable()
 export class TasksService {
   constructor(
     @Inject(DATABASE) private readonly database: Database,
-    @Inject(BACKGROUND_TASKS_QUEUE)
-    private readonly queue: Queue<BackgroundTaskJob>,
+    private readonly queue: RabbitMqService,
     private readonly idempotency: IdempotencyService,
     private readonly cache: CacheService,
     private readonly realtime: RealtimeEventsService,
   ) {}
 
   create(
-    input: CreateTaskDto,
+    input: CreateTaskInput,
     organizationId: string,
     userId: string,
     idempotencyKey?: string,
@@ -71,10 +69,9 @@ export class TasksService {
           },
         );
 
-        await this.queue.add(
-          "background-task",
+        await this.queue.publish(
           { type: "background-task", payload: { taskId: task.id } },
-          { jobId: task.id },
+          task.id,
         );
         await this.database
           .update(outboxEvents)

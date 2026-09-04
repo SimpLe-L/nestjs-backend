@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { ThrottlerStorage } from "@nestjs/throttler";
-import type Redis from "ioredis";
-import { REDIS } from "../redis/redis.module";
+import type { Redis } from "ioredis";
+import { REDIS } from "../redis/redis.module.js";
 
 @Injectable()
 export class RedisThrottlerStorage implements ThrottlerStorage {

@@ -7,12 +7,19 @@ import {
 import { JwtService } from "@nestjs/jwt";
 import * as bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
-import { DATABASE, type Database } from "../../common/database/database.module";
-import { organizations, userRoles, users } from "../../common/database/schema";
-import { RbacService } from "../../common/rbac/rbac.service";
-import type { AuthenticatedUser } from "../../common/auth/auth.types";
-import type { LoginDto } from "./dto/login.dto";
-import type { RegisterDto } from "./dto/register.dto";
+import {
+  DATABASE,
+  type Database,
+} from "../../common/database/database.module.js";
+import {
+  organizations,
+  userRoles,
+  users,
+} from "../../common/database/schema.js";
+import { RbacService } from "../../common/rbac/rbac.service.js";
+import type { AuthenticatedUser } from "../../common/auth/auth.types.js";
+import type { LoginInput } from "./schemas/login.schema.js";
+import type { RegisterInput } from "./schemas/register.schema.js";
 
 @Injectable()
 export class AuthService {
@@ -22,7 +29,7 @@ export class AuthService {
     private readonly rbac: RbacService,
   ) {}
 
-  async register(input: RegisterDto) {
+  async register(input: RegisterInput) {
     const email = input.email.toLowerCase();
     const passwordHash = await bcrypt.hash(input.password, 12);
     const adminRoleId = await this.rbac.findRoleId("admin");
@@ -50,7 +57,7 @@ export class AuthService {
     }
   }
 
-  async login(input: LoginDto) {
+  async login(input: LoginInput) {
     const email = input.email.toLowerCase();
     const [user] = await this.database
       .select()

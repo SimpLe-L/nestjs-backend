@@ -11,9 +11,9 @@ import {
 } from "@nestjs/websockets";
 import { and, eq } from "drizzle-orm";
 import type { Server, Socket } from "socket.io";
-import { DATABASE, type Database } from "../database/database.module";
-import { backgroundTasks } from "../database/schema";
-import { RealtimeEventsService } from "./realtime-events.service";
+import { DATABASE, type Database } from "../database/database.module.js";
+import { backgroundTasks } from "../database/schema.js";
+import { RealtimeEventsService } from "./realtime-events.service.js";
 
 interface SocketUser {
   sub: string;
